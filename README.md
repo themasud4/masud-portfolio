@@ -36,7 +36,7 @@ The production server runs at http://localhost:3000. You can also import this pr
 - `components/Header.tsx` — responsive navigation.
 - `components/CopyEmail.tsx` — copy-email button.
 
-Project details expand on click. Contact buttons open your email client or link to GitHub/LinkedIn. No contact backend is required or included.
+Animations are plain CSS (see the Motion section of `app/globals.css`). Scroll effects run in browsers that support scroll-driven animations; elsewhere, and for visitors who prefer reduced motion, the content simply appears. Contact buttons open your email client or link to GitHub/LinkedIn. No contact backend is required or included.
 
 Before deploying publicly, verify the dates and project contributions, and review the resume for any personal phone number or residential address that you do not want to disclose publicly. The resume currently includes the contact details from the supplied CV.
 
@@ -49,4 +49,4 @@ lib/              Portfolio content
 public/           Portrait, fonts and resume
 ```
 
-Inter is included under its SIL Open Font License in public/fonts/OFL.txt.
+Inter is included under its SIL Open Font License in public/fonts/OFL.txt. The heading font, Archivo, is downloaded from Google Fonts by `next/font` at build time and then served from this site, so the first build needs an internet connection.

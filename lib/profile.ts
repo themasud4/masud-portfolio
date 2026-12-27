@@ -1,75 +1,108 @@
 export const profile = {
   name: "MD. Masud Rana",
   jobTitle: "Software Engineer",
+  company: "Intellier Limited",
   email: "dev.masud4@gmail.com",
-  phone: "01975483170",
   location: "Dhaka, Bangladesh",
   github: "https://github.com/themasud4",
   linkedin: "https://www.linkedin.com/in/masudrana45/",
   resume: "/Masud-Rana-CV.pdf",
-  summary: "I build full-stack applications with Laravel, Vue.js and MySQL, with a focus on reliable APIs, maintainable architecture and practical business workflows. I enjoy solving complex problems and exploring AI-assisted development to improve my work.",
+  headline: "Full Stack Software Engineer",
+  intro:
+    "I’m Masud Rana. I design and develop secure, maintainable web applications for government and business, specialising in Laravel, Vue.js, RESTful APIs and Docker-based microservices.",
+  about: [
+    "I’m a full stack software engineer working mainly in PHP and Laravel. Most of what I build sits behind everyday operations: registering a labour dispute, running a monthly payroll, tracking an order from cart to delivery.",
+    "That work depends on getting the rules right, so I pay close attention to validation, access control and approval steps. I care about clean, maintainable code and working closely with the team, and I’m interested in AI-assisted development practices.",
+  ],
 };
 
-export const projects = [
-  {
-    slug: "dcms",
-    name: "Digital Case Management System",
-    shortName: "DCMS",
-    category: "Government & public services",
-    context: "Government of Bangladesh · ILO-funded",
-    description: "A digital platform for labour dispute registration, case verification, mediation, court referrals and hearing management across government departments.",
-    contributions: [
-      "Laravel services and RESTful APIs for case registration, verification and officer assignment.",
-      "Business rules, validation, permissions and cross-department workflows.",
-      "Docker-based microservices, service communication and backend testing.",
-    ],
-    stack: ["Laravel", "Docker", "Microservices", "REST API"],
-    featured: true,
-  },
+export const facts = [
+  { label: "Current role", value: "Software Engineer, Intellier Limited" },
+  { label: "Core technologies", value: "Laravel, Vue.js, MySQL, Docker" },
+  { label: "Professional experience", value: "Since May 2024" },
+  { label: "Languages", value: "English and Bangla" },
+];
+
+export type Project = {
+  slug: string;
+  name: string;
+  context: string;
+  description: string;
+  flowLabel: string;
+  flow: string[];
+  contributions: string[];
+  stack: string[];
+};
+
+export const featuredProject: Omit<Project, "contributions"> & { contributions: { title: string; text: string }[] } = {
+  slug: "dcms",
+  name: "Digital Case Management System",
+  context: "Government of Bangladesh · funded by the International Labour Organization (ILO)",
+  description:
+    "A microservice platform that takes a labour dispute from public registration to a court verdict. Cases go automatically to the right DIFE or DOL office or Labour Court, and every party can follow the same case record.",
+  flowLabel: "How a case moves through the system",
+  flow: ["Registration", "Officer verification", "Conciliation", "Court referral", "Verdict"],
+  contributions: [
+    {
+      title: "Case workflow",
+      text: "Built Laravel services and REST APIs for the whole case process: public registration, routing to an office or court, officer assignment, multi-officer verification, conciliation hearings, court referral, judge assignment and verdict. Every step is kept in the status history.",
+    },
+    {
+      title: "Security and access",
+      text: "Built the authentication service: RS256 JWT with refresh-token rotation, emailed one-time login codes and step-by-step account and browser blocking. Built role-based permissions limited to each user’s department, office or court, so each user sees only their own cases.",
+    },
+    {
+      title: "Platform and quality",
+      text: "Set up the services to talk to each other over RabbitMQ in Docker. Added a system-wide audit log, a role-scoped dashboard and a public case search. Wrote 331 automated PHPUnit tests covering every module.",
+    },
+  ],
+  stack: ["Laravel", "PHP 8", "Microservices", "RabbitMQ", "Docker", "MySQL", "JWT (RS256)", "REST API", "PHPUnit"],
+};
+export const projects: Project[] = [
   {
     slug: "hrm",
     name: "HRM & Payroll Management",
-    shortName: "HRM",
-    category: "HR & finance",
-    context: "Enterprise payroll application",
-    description: "Employee payroll, salary processing, approval flows and dynamic fiscal-year income tax calculations.",
+    context: "HR and finance",
+    description:
+      "An HR and payroll application covering salary processing, increments, arrears, allowances, deductions and payroll reports.",
+    flowLabel: "Monthly payrun",
+    flow: ["Salary setup", "Allowances and deductions", "Tax and PF/GF", "Approval"],
     contributions: [
-      "Monthly payruns, allowances, deductions, increments, arrears and bonus calculations.",
-      "PF/GF, net salary, approval workflows and payroll reporting.",
-      "Dynamic Bangladesh income tax calculations with salary changes and advance tax adjustments.",
+      "Developed salary setup, monthly payruns and employee-wise payroll details.",
+      "Implemented increment, arrear, PF/GF and net salary calculations, with approval workflows and role-based access.",
+      "Built dynamic Bangladesh income tax calculations that adjust for salary changes and advance tax.",
     ],
     stack: ["Laravel", "Blade", "MySQL", "Tailwind CSS"],
-    featured: false,
   },
   {
     slug: "ecommerce",
     name: "Ecommerce Platform",
-    shortName: "Commerce",
-    category: "Retail & commerce",
-    context: "Online retail application",
-    description: "Product management, cart and checkout, order tracking, payment status and administrative operations.",
+    context: "Online retail",
+    description:
+      "An online store with product management, cart and checkout, order tracking, payment status and admin operations.",
+    flowLabel: "Order journey",
+    flow: ["Product", "Cart", "Checkout", "Delivery"],
     contributions: [
-      "Product, category, cart, checkout and order modules.",
-      "Payment and delivery status workflows with admin controls.",
-      "Customer purchase history, notifications and responsive interfaces.",
+      "Developed product, category, brand, cart, checkout, order and purchase history modules.",
+      "Implemented payment and delivery status updates with admin controls.",
+      "Improved customer interfaces and notification workflows.",
     ],
     stack: ["Laravel", "Bootstrap", "MySQL"],
-    featured: false,
   },
   {
     slug: "garments",
     name: "Garments Management System",
-    shortName: "Garments",
-    category: "Business operations",
-    context: "Garments business application",
-    description: "Management software for production-related data, order tracking, employee records and operational reporting.",
+    context: "Manufacturing operations",
+    description:
+      "A business application for garments operations, supporting order tracking, production data, employee information and reporting.",
+    flowLabel: "What it brings together",
+    flow: ["Orders", "Production", "Employees", "Reports"],
     contributions: [
-      "Laravel modules and Vue.js components for dynamic data forms.",
-      "Database relationships, filters, search and reports.",
-      "REST API integration, testing and feature improvements.",
+      "Developed Laravel modules and Vue.js components for dynamic business forms and data views.",
+      "Implemented database relationships, search, filtering and reports.",
+      "Created API-based communication and supported testing and bug fixing.",
     ],
     stack: ["Laravel", "Vue.js", "MySQL", "REST API"],
-    featured: false,
   },
 ];
 
@@ -78,30 +111,59 @@ export const experience = [
     company: "Intellier Limited",
     role: "Software Engineer",
     period: "Jul 2026 – Present",
-    description: "Contributing to the ILO-funded Digital Case Management System for Bangladesh, working with Laravel and Docker-based microservices.",
-    points: ["Developing REST APIs and secure case workflows", "Supporting service integration, validation and access control"],
+    points: [
+      "Contribute to the ILO-funded Digital Case Management System for the Government of Bangladesh.",
+      "Develop Laravel services and RESTful APIs in Docker-based microservices, with secure business logic, validation and service integration.",
+      "Collaborate on case workflows, access control, testing and feature delivery.",
+    ],
     stack: ["Laravel", "Docker", "Microservices"],
   },
   {
     company: "Ekopii Ltd.",
     role: "Software Engineer",
     period: "Dec 2024 – Jun 2026",
-    description: "Developed full-stack web applications and practical business modules using Laravel, MySQL and Vue.js.",
-    points: ["Database design, API development and business logic", "Query optimization, testing and feature delivery"],
+    points: [
+      "Developed and maintained full stack applications using PHP, Laravel, MySQL, Vue.js and responsive UI frameworks.",
+      "Built database structures, APIs and business logic, and supported optimization, testing and cross-functional delivery.",
+    ],
     stack: ["Laravel", "Vue.js", "MySQL"],
   },
   {
     company: "Code Thinker",
     role: "Junior Developer",
     period: "May 2024 – Dec 2024",
-    description: "Supported development of Laravel web applications, resolving bugs and implementing frontend and database improvements.",
-    points: ["Application logic and database operations", "GitHub-based collaboration and feature updates"],
+    points: [
+      "Supported Laravel application development, database operations, frontend updates and bug fixes.",
+      "Used GitHub for version control and worked with senior developers on feature delivery.",
+    ],
     stack: ["PHP", "Laravel", "GitHub"],
   },
 ];
 
 export const skills = [
-  { title: "Full-stack development", technologies: ["PHP", "Laravel", "Vue.js", "Blade", "JavaScript", "HTML", "CSS"] },
-  { title: "Architecture & data", technologies: ["REST API", "Microservices", "Docker", "MySQL", "Database Design", "RBAC"] },
-  { title: "Frontend & tooling", technologies: ["Tailwind CSS", "Bootstrap", "Flowbite", "Git", "GitHub", "VS Code"] },
+  {
+    title: "Backend and APIs",
+    description: "Laravel applications and RESTful services with clear validation and business logic.",
+    technologies: ["PHP", "Laravel", "REST API", "Microservices", "RBAC"],
+  },
+  {
+    title: "Frontend",
+    description: "Responsive interfaces for forms, dashboards and data-heavy screens.",
+    technologies: ["Vue.js", "Blade", "JavaScript", "Tailwind CSS", "Bootstrap", "Flowbite", "HTML", "CSS"],
+  },
+  {
+    title: "Data",
+    description: "Database structures, relationships and queries that support reporting.",
+    technologies: ["MySQL", "Database design", "Query optimization"],
+  },
+  {
+    title: "Delivery",
+    description: "Containerised services, version control and testing as part of feature work.",
+    technologies: ["Docker", "Git", "GitHub", "VS Code"],
+  },
 ];
+
+export const education = {
+  degree: "B.Sc. in Computer Science & Engineering",
+  school: "Bangladesh University of Business & Technology (BUBT)",
+};

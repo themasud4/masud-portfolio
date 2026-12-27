@@ -16,7 +16,7 @@ export default function CopyEmail({ email }: { email: string }) {
     timer.current = setTimeout(() => setStatus(""), 3500);
   }
   return <div className="copy-wrap">
-    <button className="copy-button" type="button" onClick={copyEmail}>Copy email <span aria-hidden="true">↗</span></button>
+    <button className="button outline" type="button" onClick={copyEmail}>Copy address</button>
     <span className="copy-status" role="status" aria-live="polite">{status}</span>
   </div>;
 }
