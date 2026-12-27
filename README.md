@@ -29,6 +29,8 @@ The production server runs at http://localhost:3000. You can also import this pr
 
 - `lib/profile.ts` — personal details, projects, experience and technical skills.
 - `app/page.tsx` — portfolio sections.
+- `lib/hrm-case-study.ts` and `app/work/hrm-payroll/` — detailed HRM & Payroll case study page.
+- `lib/dcms-case-study.ts` and `app/work/dcms/` — detailed Digital Case Management System case study page.
 - `app/globals.css` — typography, colors, cards and responsive layout.
 - `public/portrait.png` — original CV profile photo.
 - `public/Masud-Rana-CV.pdf` — downloadable resume; replace when your resume changes.

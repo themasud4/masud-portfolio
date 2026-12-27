@@ -32,6 +32,8 @@ export type Project = {
   flow: string[];
   contributions: string[];
   stack: string[];
+  /** Path of the detailed project page, if there is one. */
+  caseStudy?: string;
 };
 
 export const featuredProject: Omit<Project, "contributions"> & { contributions: { title: string; text: string }[] } = {
@@ -57,22 +59,28 @@ export const featuredProject: Omit<Project, "contributions"> & { contributions: 
     },
   ],
   stack: ["Laravel", "PHP 8", "Microservices", "RabbitMQ", "Docker", "MySQL", "JWT (RS256)", "REST API", "PHPUnit"],
+  caseStudy: "/work/dcms",
 };
+
 export const projects: Project[] = [
   {
     slug: "hrm",
     name: "HRM & Payroll Management",
     context: "HR and finance",
     description:
-      "An HR and payroll application covering salary processing, increments, arrears, allowances, deductions and payroll reports.",
-    flowLabel: "Monthly payrun",
-    flow: ["Salary setup", "Allowances and deductions", "Tax and PF/GF", "Approval"],
+      "An HR and payroll system for an international development organization, covering employees, contracts, monthly payroll, PF/GF funds, Bangladesh income tax and final settlement, with multi-level approval workflows and audit-ready reports.",
+    flowLabel: "From contract to final settlement",
+    flow: ["Contract", "Salary setup", "Monthly payrun", "Tax and PF/GF", "Approval", "Final settlement"],
     contributions: [
-      "Developed salary setup, monthly payruns and employee-wise payroll details.",
-      "Implemented increment, arrear, PF/GF and net salary calculations, with approval workflows and role-based access.",
-      "Built dynamic Bangladesh income tax calculations that adjust for salary changes and advance tax.",
+      "Developed employee and contract lifecycle management covering extension, reduction, amendment, project change, closure and separation, with a full event history.",
+      "Built monthly payruns with allowances, deductions, arrears, increments, overtime, leave-without-pay adjustments and payslips sent by email.",
+      "Implemented Provident Fund and Gratuity Fund ledgers with opening balances, interest, encashment and running fund-balance reports.",
+      "Built dynamic Bangladesh income tax calculations that adjust for salary changes and advance tax, plus tax challan and salary certificates.",
+      "Created a multi-step final settlement wizard covering bonus, leave, insurance, notice period, PF/GF and net take-home pay. It has a three-stage approval flow (Finance → Recommend → Approve), email approval links and PDF statements.",
+      "Added role-based access control with project-level data permissions, plus PDF and Excel exports for every report.",
     ],
-    stack: ["Laravel", "Blade", "MySQL", "Tailwind CSS"],
+    stack: ["Laravel", "PHP", "PostgreSQL", "Blade", "Alpine.js", "Tailwind CSS"],
+    caseStudy: "/work/hrm-payroll",
   },
   {
     slug: "ecommerce",

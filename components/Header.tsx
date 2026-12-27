@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/profile";
 
@@ -32,16 +33,16 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="shell nav-inner">
-        <a href="#home" className="brand" aria-label="Masud Rana, home" onClick={() => setOpen(false)}>
+        <Link href="/#home" className="brand" aria-label="Masud Rana, home" onClick={() => setOpen(false)}>
           <span className="brand-mark" aria-hidden="true">MR</span>
           <span>Masud Rana</span>
-        </a>
+        </Link>
         <button className="menu-button" type="button" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>
         <nav id="main-navigation" className={open ? "navigation is-open" : "navigation"} aria-label="Main navigation">
           {links.map(([label, id]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>
+            <Link key={id} href={`/#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <a className="nav-resume" href={profile.resume} download>Download CV</a>
         </nav>

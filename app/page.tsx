@@ -1,24 +1,9 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/Header";
 import CopyEmail from "@/components/CopyEmail";
+import { Flow, Tags } from "@/components/ProjectParts";
 import { education, experience, facts, featuredProject, profile, projects, skills } from "@/lib/profile";
-
-function Tags({ items }: { items: string[] }) {
-  return <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>;
-}
-
-/** Labelled steps whose line fills in as the visitor scrolls (see .flow in globals.css). */
-function Flow({ label, steps }: { label: string; steps: string[] }) {
-  return (
-    <figure className="flow">
-      <figcaption>{label}</figcaption>
-      <ol>
-        {steps.map((step, i) => <li key={step} style={{ "--i": i } as CSSProperties}>{step}</li>)}
-      </ol>
-    </figure>
-  );
-}
 
 export default function Home() {
   return (
@@ -70,6 +55,7 @@ export default function Home() {
               <div>
                 <p>{featuredProject.description}</p>
                 <Tags items={featuredProject.stack} />
+                {featuredProject.caseStudy && <Link className="case-link" href={featuredProject.caseStudy}>Read the case study<span className="visually-hidden">: {featuredProject.name}</span></Link>}
               </div>
             </div>
             <Flow label={featuredProject.flowLabel} steps={featuredProject.flow} />
@@ -83,6 +69,7 @@ export default function Home() {
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <Tags items={project.stack} />
+                {project.caseStudy && <Link className="case-link" href={project.caseStudy}>Read the case study<span className="visually-hidden">: {project.name}</span></Link>}
               </div>
               <div>
                 <Flow label={project.flowLabel} steps={project.flow} />
